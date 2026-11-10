@@ -1,0 +1,36 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:fo="http://typo3.org/ns/Ps14/Foundation/ViewHelpers"
+    xmlns:co="http://typo3.org/ns/Ps14/Component/Components/ComponentCollection"
+    data-namespace-typo3-fluid="true">
+    <f:comment>
+    <!--
+        Dokumentation: Fluid-Komponente <co:navigation.list>
+
+        Parameter für <co:navigation.list>:
+        - variant: (string, optional) Modifier für die Ansicht, z. B. "listing" → "navigation-list--listing", "icon" → "navigation-list--icon"
+        - class: (string, optional) zusätzliche CSS-Klassen für die Liste
+
+        Slot:
+        - Standard-Slot: Einträge der Liste als <co:navigation.list.item>
+
+        Beispielhafte Aufrufe:
+        <co:navigation.list>
+            <co:navigation.list.item link="t3://page?uid=1">Seitenname</co:navigation.list.item>
+        </co:navigation.list>
+
+        <co:navigation.list variant="listing">
+            <co:navigation.list.item link="{page.link}" icon="{page.icon.0}" description="{page.data.abstract}">{page.title}</co:navigation.list.item>
+        </co:navigation.list>
+    -->
+    </f:comment>
+
+    <f:argument name="variant" type="string" optional="{true}" />
+    <f:argument name="class" type="string" optional="{true}" />
+
+    <fo:cssClass value="navigation-list--{variant}" condition="{variant}" />
+
+    <ul class="navigation-list {class}">
+        <f:slot />
+    </ul>
+</html>
