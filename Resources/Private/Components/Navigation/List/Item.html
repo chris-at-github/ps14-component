@@ -15,6 +15,7 @@
         - current: (bool, optional) markiert den Link als aktuelle Seite (aria-current="page")
         - icon: (mixed, optional) Voller EXT-Pfad zur SVG-Datei oder Datei-Referenz (FileReference), z. B. das Icon einer Seite; eingebettet über fo:svg.inline
         - description: (string, optional) Beschreibung unter dem Titel, z. B. die Zusammenfassung einer Seite
+        - headerLayout: (integer, optional) Überschriften-Typ des Titels als Integer (1–6); ohne Angabe wird der Titel als <span> ausgegeben
         - class: (string, optional) zusätzliche CSS-Klassen für den Eintrag
 
         Slot:
@@ -24,6 +25,7 @@
         <co:navigation.list.item link="t3://page?uid=1">Seitenname</co:navigation.list.item>
         <co:navigation.list.item link="{page.link}" current="{page.current}">{page.title}</co:navigation.list.item>
         <co:navigation.list.item link="{page.link}" icon="{page.icon.0}" description="{page.data.abstract}">{page.title}</co:navigation.list.item>
+        <co:navigation.list.item link="{page.link}" description="{page.data.abstract}" headerLayout="3">{page.title}</co:navigation.list.item>
         <co:navigation.list.item link="https://example.com" target="_blank" icon="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/mail.svg">Kontakt</co:navigation.list.item>
     -->
     </f:comment>
@@ -33,6 +35,7 @@
     <f:argument name="current" type="boolean" optional="{true}" />
     <f:argument name="icon" type="mixed" optional="{true}" />
     <f:argument name="description" type="string" optional="{true}" />
+    <f:argument name="headerLayout" type="integer" optional="{true}" />
     <f:argument name="class" type="string" optional="{true}" />
 
     <f:variable name="ariaCurrent" value="{f:if(condition: current, then: 'page')}" />
@@ -42,7 +45,14 @@
             <f:if condition="{icon}">
                 <fo:svg.inline source="{icon}" class="navigation-list__icon" />
             </f:if>
-            <span class="navigation-list__title"><f:slot /></span>
+            <f:if condition="{headerLayout}">
+                <f:then>
+                    <co:heading layout="{headerLayout}" class="navigation-list__title"><f:slot /></co:heading>
+                </f:then>
+                <f:else>
+                    <span class="navigation-list__title"><f:slot /></span>
+                </f:else>
+            </f:if>
             <f:if condition="{description}">
                 <span class="navigation-list__description">{description}</span>
             </f:if>
