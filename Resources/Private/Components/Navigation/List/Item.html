@@ -7,9 +7,10 @@
     <!--
         Dokumentation: Fluid-Komponente <co:navigation.list.item>
 
-        Rendert einen Eintrag (<li> mit Link) innerhalb von <co:navigation.list>.
+        Rendert einen Eintrag (<li> mit Link, Block "navigation-item") innerhalb von <co:navigation.list>.
 
         Parameter für <co:navigation.list.item>:
+        - variant: (string, optional) Modifier für die Ansicht des Links, z. B. "listing" → "navigation-item--listing", "icon" → "navigation-item--icon"
         - link: (string, optional) Link-Angabe (URL, t3://-URI o. ä.), wird über f:link.typolink ausgewertet
         - target: (string, optional) Zielfenster des Links, z. B. "_blank"
         - current: (bool, optional) markiert den Link als aktuelle Seite (aria-current="page")
@@ -24,12 +25,13 @@
         Beispielhafte Aufrufe:
         <co:navigation.list.item link="t3://page?uid=1">Seitenname</co:navigation.list.item>
         <co:navigation.list.item link="{page.link}" current="{page.current}">{page.title}</co:navigation.list.item>
-        <co:navigation.list.item link="{page.link}" icon="{page.icon.0}" description="{page.data.abstract}">{page.title}</co:navigation.list.item>
-        <co:navigation.list.item link="{page.link}" description="{page.data.abstract}" headerLayout="3">{page.title}</co:navigation.list.item>
-        <co:navigation.list.item link="https://example.com" target="_blank" icon="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/mail.svg">Kontakt</co:navigation.list.item>
+        <co:navigation.list.item variant="listing" link="{page.link}" icon="{page.icon.0}" description="{page.data.abstract}">{page.title}</co:navigation.list.item>
+        <co:navigation.list.item variant="listing" link="{page.link}" description="{page.data.abstract}" headerLayout="3">{page.title}</co:navigation.list.item>
+        <co:navigation.list.item variant="icon" link="https://example.com" target="_blank" icon="EXT:ps14_site/Resources/Private/Assets/Svg/Embed/mail.svg">Kontakt</co:navigation.list.item>
     -->
     </f:comment>
 
+    <f:argument name="variant" type="string" optional="{true}" />
     <f:argument name="link" type="string" optional="{true}" />
     <f:argument name="target" type="string" optional="{true}" />
     <f:argument name="current" type="boolean" optional="{true}" />
@@ -38,23 +40,26 @@
     <f:argument name="headerLayout" type="integer" optional="{true}" />
     <f:argument name="class" type="string" optional="{true}" />
 
+    <f:variable name="linkClass" value="navigation-item" />
+    <fo:cssClass name="linkClass" value="navigation-item--{variant}" condition="{variant}" />
+
     <f:variable name="ariaCurrent" value="{f:if(condition: current, then: 'page')}" />
 
-    <li class="navigation-list__item {class}">
-        <f:link.typolink parameter="{link}" target="{target}" class="navigation-list__link" additionalAttributes="{'aria-current': ariaCurrent}">
+    <li class="navigation__item {class}">
+        <f:link.typolink parameter="{link}" target="{target}" class="{linkClass}" additionalAttributes="{'aria-current': ariaCurrent}">
             <f:if condition="{icon}">
-                <fo:svg.inline source="{icon}" class="navigation-list__icon" />
+                <fo:svg.inline source="{icon}" class="navigation-item__icon" />
             </f:if>
             <f:if condition="{headerLayout}">
                 <f:then>
-                    <co:heading layout="{headerLayout}" class="navigation-list__title"><f:slot /></co:heading>
+                    <co:heading layout="{headerLayout}" class="navigation-item__title"><f:slot /></co:heading>
                 </f:then>
                 <f:else>
-                    <span class="navigation-list__title"><f:slot /></span>
+                    <span class="navigation-item__title"><f:slot /></span>
                 </f:else>
             </f:if>
             <f:if condition="{description}">
-                <span class="navigation-list__description">{description}</span>
+                <span class="navigation-item__description">{description}</span>
             </f:if>
         </f:link.typolink>
     </li>

@@ -8,7 +8,6 @@
         Dokumentation: Fluid-Komponente <co:navigation.list>
 
         Parameter für <co:navigation.list>:
-        - variant: (string, optional) Modifier für die Ansicht, z. B. "listing" → "navigation-list--listing", "icon" → "navigation-list--icon"
         - class: (string, optional) zusätzliche CSS-Klassen für die Liste
 
         Slot:
@@ -19,18 +18,17 @@
             <co:navigation.list.item link="t3://page?uid=1">Seitenname</co:navigation.list.item>
         </co:navigation.list>
 
-        <co:navigation.list variant="listing">
-            <co:navigation.list.item link="{page.link}" icon="{page.icon.0}" description="{page.data.abstract}">{page.title}</co:navigation.list.item>
-        </co:navigation.list>
+        <co:navigation variant="listing" title="Navigation">
+            <co:navigation.list>
+                <co:navigation.list.item variant="listing" link="{page.link}" icon="{page.icon.0}" description="{page.data.abstract}">{page.title}</co:navigation.list.item>
+            </co:navigation.list>
+        </co:navigation>
     -->
     </f:comment>
 
-    <f:argument name="variant" type="string" optional="{true}" />
     <f:argument name="class" type="string" optional="{true}" />
 
-    <fo:cssClass value="navigation-list--{variant}" condition="{variant}" />
-
-    <ul class="navigation-list {class}">
+    <ul class="navigation__list {class}">
         <f:slot />
     </ul>
 </html>
