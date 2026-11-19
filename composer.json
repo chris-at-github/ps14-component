@@ -18,7 +18,7 @@
     ],
     "require": {
         "php": "^8.4",
-        "ps14/ps14_foundation": "@dev",
+        "ps14/ps14_foundation": "^14.0",
         "typo3/cms-core": "^14.3",
         "typo3/cms-fluid": "^14.3"
     },
@@ -32,7 +32,7 @@
             "extension-key": "ps14_component"
         },
         "branch-alias": {
-            "dev-main": "14.0.x-dev"
+            "dev-main": "14.x-dev"
         }
     }
 }
