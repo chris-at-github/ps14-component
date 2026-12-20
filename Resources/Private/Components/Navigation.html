@@ -13,6 +13,7 @@
         - title: (string, optional) Wert für aria-label (falls titleType = 100 oder kein id gesetzt ist)
         - titleType: (int, optional) Steuerung der Barrierefreiheit: 100 = aria-label, sonst aria-labelledby; Standard: 100
         - id: (string, optional) ID der sichtbaren Überschrift für aria-labelledby (falls titleType != 100)
+        - landmark: (bool, optional) true = <nav> (eigener Navigationsbereich); false = <div role="group"> für benannte Gruppen innerhalb einer Navigation; Standard: true
 
         Slot:
         - Standard-Slot: Inhalt der Navigation, z. B. Überschrift und Liste
@@ -26,6 +27,11 @@
             <co:navigation.title id="nav-title" type="2">Navigation</co:navigation.title>
             Inhalt
         </co:navigation>
+
+        <co:navigation landmark="{false}" title="Gruppe" titleType="0" id="group-title">
+            <co:navigation.title id="group-title" type="0">Gruppe</co:navigation.title>
+            Inhalt
+        </co:navigation>
     -->
     </f:comment>
 
@@ -34,19 +40,38 @@
     <f:argument name="title" type="string" optional="{true}" />
     <f:argument name="titleType" type="int" optional="{true}" default="100" />
     <f:argument name="id" type="string" optional="{true}" />
+    <f:argument name="landmark" type="bool" optional="{true}" default="{true}" />
 
     <fo:cssClass value="navigation--{variant}" condition="{variant}" />
 
     <f:if condition="{title} == '' || {titleType} == 100 || {id} == ''">
         <f:then>
-            <nav class="navigation {class}" aria-label="{title}">
-                <f:slot />
-            </nav>
+            <f:if condition="{landmark}">
+                <f:then>
+                    <nav class="navigation {class}" aria-label="{title}">
+                        <f:slot />
+                    </nav>
+                </f:then>
+                <f:else>
+                    <div class="navigation {class}" role="group" aria-label="{title}">
+                        <f:slot />
+                    </div>
+                </f:else>
+            </f:if>
         </f:then>
         <f:else>
-            <nav class="navigation {class}" aria-labelledby="{id}">
-                <f:slot />
-            </nav>
+            <f:if condition="{landmark}">
+                <f:then>
+                    <nav class="navigation {class}" aria-labelledby="{id}">
+                        <f:slot />
+                    </nav>
+                </f:then>
+                <f:else>
+                    <div class="navigation {class}" role="group" aria-labelledby="{id}">
+                        <f:slot />
+                    </div>
+                </f:else>
+            </f:if>
         </f:else>
     </f:if>
 </html>
